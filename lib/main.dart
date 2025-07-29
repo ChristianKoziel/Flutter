@@ -1,58 +1,36 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  tipoDeDados();
-  estruturasDeControles();
-  print(helloWorld('Christian'));
-  listasEMapas();
-  print(ehPar(4));
-  listasEMapas();
+  apresentarAluno();
+  listasEMapas(); 
 
-  runApp(const MyApp());
+  // runApp(const MyApp());
 }
 
-void tipoDeDados() {
+void apresentarAluno() {
+  String nome = "Christian";
   int idade = 27;
   double altura = 1.78;
-  String nome = "Christian";
-  bool ativo = true;
-
-  print('--- Tipos de Dados ---');
-  print('Idade: $idade');
-  print('Altura: $altura');
-  print('Nome: $nome');
-  print('Ativo: $ativo');
-
-}
-
-void estruturasDeControles() {
-  int idade = 17;
+  bool estudaFlutter = true;
 
   print('---- Estruturas de Controles ----');
   if (idade >= 18){
-    print('maior de idade');
+    // print('maior de idade')
   } else {
-    print('menor de idade');
+    // print('menor de idade');
   }
-}
 
-String helloWorld(String nome) {
-  return 'Olá $nome';
-}
+  print('Olá, meu nome é $nome, tenho $idade anos e estou aprendendo flutter: $estudaFlutter. ${idade >= 18 ? 'sou maior de idade' : 'sou menor de idade'} tenho $altura m de altura');
 
-bool ehPar(int numero) {
-  return numero % 2 == 0;
 }
 
 void listasEMapas() {
-  print('Listas e Mapas ----');
+  List<String> linguagemDeProgramacao = ['PHP', 'Dart', 'Java']; //Listas
+  linguagemDeProgramacao.forEach((numero) => print("Linguagens de programação que eu curto é: $numero"));
 
-  List<int> numeros = [1, 2, 3]; //Listas
-  numeros.forEach((numero) => print("Numero é: $numero"));
-
-  Map<String, String> capital = {"Brasil": "Brasilia", "Franca": "Paris"}; //Mapas
-  capital.forEach((pais, cidade){
-    print('A capital de $pais é $cidade');
+  Map<String, int> capital = {"POO": 40, "FLutter": 80, "PHP/Laravel": 80}; //Mapas
+  capital.forEach((materia, horas){
+    print('Materia: $materia, Carga horaria: $horas');
   });
 }
 
